@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road Safety Analysis in Delhi (NCT): 2023–2025</title>
+    <!-- Load Tailwind CSS CDN - This link is correct for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom styling to match the report's visual elements -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .report-container {
+            max-width: 8.5in; /* Standard page width */
+            margin: 0 auto;
+            min-height: 11in; /* Standard page height */
+            background-color: white;
+            padding: 1in; /* Professional padding */
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .section-header {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #1a202c;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.25rem;
+        }
+        /* New class for the clickable header */
+        .clickable-header {
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            transition: background-color 0.1s;
+        }
+        .clickable-header:hover {
+            background-color: #fef2f2; /* Light red hover effect */
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            text-align: center;
+        }
+        .kpi-card {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #e53e3e;
+            background-color: #fff5f5;
+        }
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #c53030;
+        }
+        .kpi-label {
+            font-size: 0.875rem;
+            color: #2d3748;
+            margin-top: 0.25rem;
+        }
+        /* Adjusted dashboard-visual style for better fit with image placeholders */
+        .dashboard-visual {
+            background-color: #ffffff;
+            border: none;
+            text-align: center;
+            padding: 0;
+            min-height: 0;
+        }
+    </style>
+    <script>
+        function toggleSection(element) {
+            // Find the next sibling element which holds the content
+            const content = element.nextElementSibling;
+            
+            // Toggle the 'hidden' Tailwind class
+            content.classList.toggle('hidden');
+            
+            // Toggle the indicator arrow
+            const icon = element.querySelector('.toggle-icon');
+            if (icon) {
+                if (content.classList.contains('hidden')) {
+                    icon.textContent = '▼'; // Down arrow when closed
+                } else {
+                    icon.textContent = '▲'; // Up arrow when open
+                }
+            }
+        }
+        // Optional: Run this on load if you want all sections collapsed by default
+        // window.onload = function() {
+        //     document.querySelectorAll('.section-content').forEach(c => c.classList.add('hidden'));
+        //     document.querySelectorAll('.toggle-icon').forEach(i => i.textContent = '▼');
+        // }
+    </script>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="report-container">
+        <!-- HEADER / TITLE PAGE SIMULATION -->
+        <header class="text-center mb-12">
+            
+            <h1 class="text-3xl font-extrabold text-red-700">
+                Road Safety Analysis in Delhi (NCT): 2023–2025
+            </h1>
+            <p class="text-sm text-gray-600">Prepared by: Team Innovative Titans | Date: October 2025</p>
+        </header>
+
+        <!-- 1. Abstract (BOLDING CONFIRMED) -->
+        <section class="mt-8">
+            <h2 class="section-header clickable-header flex justify-between items-center" onclick="toggleSection(this)">
+                <span>1. Abstract</span>
+                <span class="toggle-icon">▼</span>
+            </h2>
+            <div class="section-content hidden">
+                <div class="space-y-3 text-gray-700 text-base p-2">
+                    <p>This report delivers a data-driven analysis of road safety trends in Delhi (NCT) from 2023 to 2025. Despite Delhi’s rapid urbanization and high vehicular density, the analysis confirms a <strong>positive trend</strong>: the overall number of reported accidents and the road crash death rate are decreasing. However, serious challenges persist, particularly concerning specific times, vehicle classes, and locations.</p>
+                    <p>The analysis identifies <strong>Overspeeding</strong> as the primary crash cause, with <strong>Two-Wheelers</strong> being the most vulnerable road user group (<strong>47% of fatalities</strong>). Crucially, the analysis reveals that high casualty events are concentrated during mid-week (<strong>Mondays and Thursdays</strong>) and peak rush hours (<strong>4 AM and 8 PM</strong>). Based on these insights, targeted recommendations are provided to enhance enforcement, improve infrastructure, and reduce severe injuries.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Introduction -->
+        <section>
+            <h2 class="section-header clickable-header flex justify-between items-center" onclick="toggleSection(this)">
+                <span>2. Introduction</span>
+                <span class="toggle-icon">▼</span>
+            </h2>
+            <div class="section-content hidden">
+                <div class="text-gray-700 space-y-3 text-base p-2">
+                    <p>Delhi, the capital of India, is one of the world's most populous and densely trafficked metropolitan areas. Rapid urbanization and complex traffic patterns contribute to an enduring road safety crisis, where fatalities disproportionately affect the working population (ages 18–45). With two-wheelers accounting for over 60% of household vehicle ownership, addressing their safety is paramount. This report aims to quantify the crisis, pinpoint specific high-risk variables, and provide a strategic roadmap for the Road Safety Lead Agency (RSLA) and other stakeholders to enhance road safety and save lives.</p>
+                </div>
+
+                <!-- Responsive Map Image -->
+                <div class="p-2 pt-4">
+                    <div class="p-4 border border-red-200 rounded-lg shadow-sm bg-gray-50">
+                        <div class="w-full flex justify-center items-center">
+                            <img 
+                                src="imagesforweb/vehicleowner.png" 
+                                alt="Contextual Map of Delhi" 
+                                class="max-w-full h-auto object-contain rounded-md" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/400x160/fef2f2/991b1b?text=Visual:+Contextual+Map+of+Delhi';"
+                            />
+                        </div>
+                        <p class="text-xs font-semibold text-gray-700 mt-2 text-center">Vehicle Ownership</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 3. Methodology (H3 FONT-SEMIBOLD) -->
+        <section>
+            <h2 class="section-header clickable-header flex justify-between items-center" onclick="toggleSection(this)">
+                <span>3. Methodology</span>
+                <span class="toggle-icon">▼</span>
+            </h2>
+            <div class="section-content hidden">
+                <div class="text-gray-700 space-y-4 text-base p-2">
+                    <h3 class="font-semibold text-lg mt-2 mb-1">3.1 Data Collection</h3>
+                    <p>The study employs a rigorous, multi-stage analytical methodology:</p>
+                    <ul class="list-disc ml-4 space-y-1">
+                        <li><strong>Data Collection and Integration:</strong> Crash data from the Delhi Traffic Police (2023–2025), vehicle registration data (MoRTH), and geospatial and environmental parameters were compiled into a master dataset.</li>
+                        <li><strong>Statistical Analysis:</strong> Quantitative methods were used to calculate Year-over-Year (YoY) change rates for total accidents, fatalities, and severe casualties. Distributional analysis identified peak days, hours, and cause frequencies.</li>
+                        <li><strong>Vulnerability Assessment:</strong> Casualty data was segmented by vehicle type to determine the most vulnerable road user classes (e.g., Two-Wheelers) and the highest-risk road types (Rural Roads, Expressways).</li>
+                        <li><strong>Geospatial (GIS) Analysis:</strong> Latitude and longitude data were utilized to precisely map and cluster accidents, defining <strong>blackspots</strong> (&ge;5 crashes/500m stretch) for targeted infrastructure interventions.</li>
+                        <li><strong>Visualization:</strong> Key findings were integrated into a real-time, interactive dashboard environment using Tableau for dynamic stakeholder interpretation.</li>
+                    </ul>
+
+                    <h3 class="font-semibold text-lg mt-4 mb-1">3.2 Data Cleaning and Processing</h3>
+                    <p>Robust preprocessing ensured analytical accuracy:</p>
+                    <ul class="list-disc ml-4 space-y-1">
+                        <li><strong>Date/Time Standardization</strong> – Unified formats and derived time-based features.</li>
+                        <li><strong>Unit Consistency</strong> – Converted speed, temperature, and distance into standard units.</li>
+                        <li><strong>Categorical Refinement</strong> – Corrected typos and encoded variables like cause and severity.</li>
+                        <li><strong>Missing Value Handling</strong> – Imputed or removed based on relevance (fatalities, injuries retained).</li>
+                        <li><strong>Geospatial Mapping</strong> – Plotted crash points using latitude and longitude for hotspot analysis.</li>
+                    </ul>
+                    <p>
+                        <a href="https://1drv.ms/x/c/2890d2e611946915/EVU2SihEAiVAh1l_1jKEr7oBwR2vup0qEz26_NBx80yZIw?e=YQbzxV" target="_blank" class="text-blue-600 hover:underline">
+                            Download Cleaned Dataset
+                        </a>
+                    </p>
+
+                    
+                    <h3 class="font-semibold text-lg mt-4 mb-1">3.3 Data Analysis</h3>
+                    <p>The processed data was analysed through:</p>
+                    <ul class="list-disc ml-4 space-y-1">
+                        <li><strong>Temporal Trends</strong> – Identified high-risk days and time intervals.</li>
+                        <li><strong>Vehicle & Driver Factors</strong> – Evaluated driver demographics and compliance (helmet/seatbelt use, alcohol).</li>
+                        <li><strong>Severity & Causes</strong> – Highlighted over speeding, distraction, and poor visibility as top risk factors.</li>
+                        <li><strong>Environmental & Road Context</strong> – Linked weather, road type, and traffic volume to crash intensity.</li>
+                        <li><strong>Emergency Response</strong> – Analysed response times and hospital proximity for efficiency.</li>
+                        <li><strong>Spatial Analysis</strong> – Generated GIS-based heatmaps to locate blackspots (&ge;5 crashes/500m stretch).</li>
+                        <li><strong>Visualization & Dashboarding</strong> – Created Tableau dashboards with trend lines, bar charts, and hotspot maps.</li>
+                    </ul>
+
+                    <h3 class="font-semibold text-lg mt-4 mb-1">3.4 Ethical Considerations</h3>
+                    <p>All datasets were anonymized and analysed ethically. The study focuses on fatal and injury-related crashes, ensuring transparency, reproducibility, and data-driven policy relevance.</p>
+                </div>
+                <!-- NEW VISUAL PLACEHOLDER FOR METHODOLOGY (Figure 2) -->
+                <div class="p-2 pt-4">
+                    <div class="p-4 border border-red-200 rounded-lg shadow-sm bg-gray-50">
+                        <div class="w-full flex justify-center items-center">
+                            <img 
+                                src="imagesforweb/flowchart.png" 
+                                alt="Analytical Flowchart or Data Pipeline" 
+                                class="max-w-full h-auto object-contain rounded-md" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/400x160/fef2f2/991b1b?text=Visual:+Analytical+Flowchart+or+Data+Pipeline';"
+                            />
+                        </div>
+                        <p class="text-xs font-semibold text-gray-700 mt-2 text-center">Figure 2: Road Safety Analytical Framework</p>
+                    </div>
+                </div>
+
+
+            </div>
+        </section>
+
+        <!-- 4. Data Analysis & Insights (H4 FONT-SEMIBOLD, LIST LABELS BOLDED) -->
+        <section>
+            <h2 class="section-header clickable-header flex justify-between items-center" onclick="toggleSection(this)">
+                <span>4. Data Analysis & Insights</span>
+                <span class="toggle-icon">▼</span>
+            </h2>
+            <div class="section-content hidden">
+                <div class="text-gray-700 space-y-3 text-base p-2">
+                    <p>The analysis focuses on accident patterns, risk factors, and actionable insights for road safety in Delhi during 2023–2025. Data from official FIRs, MoRTH, and the Road Safety Case Competition dataset were cleaned, processed, and analyzed using statistical and GIS methods.</p>
+                </div>
+
+                <h3 class="text-lg font-semibold mt-4 mb-4 text-gray-800 p-2">ROAD ACCIDENT DASHBOARD</h3>
+                
+                <!-- KPI Grid - Row 1 (3 Boxes) -->
+                <div class="kpi-grid mb-6 p-2">
+                    <div class="kpi-card col-span-1">
+                        <div class="kpi-value">440</div>
+                        <div class="kpi-label">Total Accidents</div>
+                    </div>
+                    <div class="kpi-card col-span-1">
+                        <div class="kpi-value">411</div>
+                        <div class="kpi-label">Total Casualties</div>
+                    </div>
+                    <div class="kpi-card col-span-1">
+                        <div class="kpi-value">15</div>
+                        <div class="kpi-label">Fatal Casualties</div>
+                    </div>
+                </div>
+
+                <!-- KPI Grid - Row 2 (2 Boxes) - MODIFIED -->
+                <div class="kpi-grid mb-8 p-2">
+                    <div class="kpi-card">
+                        <div class="kpi-value">73</div>
+                        <div class="kpi-label">Severe Casualties</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-value">200</div>
+                        <div class="kpi-label">Minor Casualties</div>
+                    </div>
+                </div>
+
+                <!-- 4.1 Temporal Trends -->
+                <div class="text-gray-700 space-y-3 text-base p-2">
+                    <h4 class="font-semibold text-lg mt-4 mb-1">4.1 Temporal Trends</h4>
+                    <p>Despite continuous vehicular growth, the total number of reported accidents has declined by over <strong>20%</strong> between 2023 and 2025. Fatal casualties have decreased significantly, but there is a concerning <strong>7.35% increase in Severe Casualties</strong>, indicating a shift in the nature of injury rather than a comprehensive reduction in risk.</p>
+                    <ul class="list-disc ml-4 space-y-1">
+                        <li><strong>Peak Casualty Days:</strong> The highest concentration of casualties occurs during the work week, specifically on <strong>Thursday (239 casualties)</strong> and <strong>Monday (231 casualties)</strong>. Weekends record comparatively lower figures.</li>
+                        <li><strong>Peak Casualty Hours:</strong> The highest-risk periods are the evening commute (5 PM–9 PM) and critical spikes at <strong>4 AM and 8 PM</strong>, suggesting risks associated with fatigue and rush-hour density.</li>
+                    </ul>
+                </div>
+                
+                <!-- 4.2 Vehicle Type Analysis -->
+                <div class="text-gray-700 space-y-3 text-base p-2">
+                    <h4 class="font-semibold text-lg mt-4 mb-1">4.2 Vehicle Type Analysis</h4>
+                    <ul class="list-disc ml-4 space-y-1">
+                        <li><strong>Primary Causes:</strong> The three leading factors contributing to the highest number of overall casualties are <strong>Overspeeding</strong>, <strong>Bad Weather</strong>, and <strong>Alcohol Influence</strong>, each accounting for approximately 215–220 casualties.</li>
+                        <li><strong>Vulnerable Class:</strong> <strong>Two-wheelers</strong> are disproportionately represented in the highest severity outcomes, accounting for <strong>47.5% of all fatal casualties</strong> in the current reporting year, making them the most critical target for enforcement.</li>
+                    </ul>
+                </div>
+
+                <!-- 4.3 Hotspot Analysis -->
+                <div class="text-gray-700 space-y-3 text-base p-2">
+                    <h4 class="font-semibold text-lg mt-4 mb-1">4.3 Hotspot Analysis</h4>
+                    <p>GIS mapping identified blackspots and high-risk locations, including intersections, schools, and metro stations. <strong>Central Delhi</strong> and major arterial roads consistently show high fatalities.</p>
+                </div>
+                
+                <!-- BEGIN VISUAL CONTENT (Section 4 Charts) - IMAGE LINKS PRESERVED -->
+                <div class="dashboard-visual p-2 bg-white border-0 min-h-0">
+                    <h4 class="text-base font-semibold text-gray-800 mb-4 text-left border-b pb-2">Key Casualty Visualizations (2023-2025)</h4>
+                    <div class="grid grid-cols1 md:grid-cols-2 gap-6">
+                        <!-- Chart 1: Vehicle Type -->
+                        <div class="p-4 border border-red-200 rounded-lg shadow-sm bg-gray-50">
+                        <div class="h-48 w-full flex items-center justify-center bg-white/50 rounded-md border border-dashed border-red-300 overflow-hidden">
+                            <img 
+                            src="imagesforweb/vehicleaccid.png" 
+                            alt="Bar Chart: Casualties By Vehicle Type"
+                            class="w-full h-full object-contain"
+                            onerror="this.onerror=null;this.src='https://placehold.co/200x128/fecaca/991b1b?text=Chart+Missing';"
+                            />
+                        </div>
+                        <p class="text-xs font-semibold text-gray-700 mt-2 text-center">
+                            Casualties By Vehicle Type
+                        </p>
+                        </div>
+
+                        <!-- Chart 2: Road Type -->
+                
+                        <div class="p-4 border border-red-200 rounded-lg shadow-sm bg-gray-50">
+                        <div class="h-48 w-full flex items-center justify-center bg-white/50 rounded-md border border-dashed border-red-300 overflow-hidden">
+                            <img 
+                            src="imagesforweb/primarycause.png" 
+                            alt="Bar Chart: Primary cause of Accidents"
+                            class="w-full h-full object-contain"
+                            onerror="this.onerror=null;this.src='https://placehold.co/200x128/fecaca/991b1b?text=Chart+Missing';"
+                            />
+                        </div>
+                        <p class="text-xs font-semibold text-gray-700 mt-2 text-center">
+                            Primary cause of Accidents
+                        </p>
+                        </div>
+                        
+                        <!-- Chart 3: Weather Condition -->
+                        <div class="p-4 border border-red-200 rounded-lg shadow-sm bg-gray-50">
+                        <div class="h-48 w-full flex items-center justify-center bg-white/50 rounded-md border border-dashed border-red-300 overflow-hidden">
+                            <img 
+                            src="imagesforweb/dayvsacc.png" 
+                            alt="Bar Chart: Primary cause of Accidents"
+                            class="w-full h-full object-contain"
+                            onerror="this.onerror=null;this.src='https://placehold.co/200x128/fecaca/991b1b?text=Chart+Missing';"
+                            />
+                        </div>
+                        <p class="text-xs font-semibold text-gray-700 mt-2 text-center">
+                            Causilties vs Day_of_week
+                        </p>
+                        </div>
+                        
+                        <!-- Chart 4: Location Map -->
+                        <div class="p-4 border border-red-200 rounded-lg shadow-sm bg-gray-50">
+                        <div class="h-48 w-full flex items-center justify-center bg-white/50 rounded-md border border-dashed border-red-300 overflow-hidden">
+                            <img 
+                            src="imagesforweb/yearacci.png" 
+                            alt="Bar Chart: Primary cause of Accidents"
+                            class="w-full h-full object-contain"
+                            onerror="this.onerror=null;this.src='https://placehold.co/200x128/fecaca/991b1b?text=Chart+Missing';"
+                            />
+                        </div>
+                        <p class="text-xs font-semibold text-gray-700 mt-2 text-center">
+                            Causilties vs Year
+                        </p>
+                        </div>
+                <!-- END VISUAL CONTENT (Section 4 Charts) -->
+            </div>
+        </section>
+
+        <!-- 5. Tableau Dashboard (Open) (H4 FONT-SEMIBOLD) -->
+        <section>
+            <h2 class="section-header clickable-header flex justify-between items-center" onclick="toggleSection(this)">
+                <span>5. Tableau Dashboard</span>
+                <span class="toggle-icon">▼</span>
+            </h2>
+            <div class="section-content hidden">
+                <div class="text-gray-700 space-y-2 text-base p-2">
+                    <h4 class="font-semibold text-lg mt-4 mb-2"> Interactive Dashboard</h4>
+                    <p>An interactive dashboard consolidates all findings for policymakers, displaying temporal trends, vehicle & driver compliance, severity & causes, environmental conditions, emergency response, and GIS hotspots.</p>
+                    <p>Visuals: Dashboard screenshot showing charts, maps, and KPIs; color-coded for quick interpretation (red = high risk, orange = medium, green = low).</p>
+                    <h5 class="text-center font-bold text-xl text-gray-800 mt-4 mb-4">
+    <a href="https://public.tableau.com/app/profile/krishnapriya.matala/viz/road_accident_dashboard/Dashboard1" target="_blank" class="text-blue-600 hover:underline">
+        Tableau Dashboard (Open)
+    </a>
+</h5>
+
+
+                    <!-- BEGIN VISUAL CONTENT REPLACEMENT (Section 5 Dashboard) - IMAGE LINK PRESERVED -->
+                    <div class="h-96 w-full flex items-center justify-center bg-gray-200 border-2 border-dashed border-gray-400 rounded-lg">
+                        <img 
+                            src="imagesforweb/dashboard.png" 
+                            alt="Full Tableau Dashboard Screenshot" 
+                            class="max-h-full max-w-full object-contain" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x400/cccccc/333333?text=Dashboard+Missing';"
+                        />
+                    </div>
+
+                    <!-- END VISUAL CONTENT REPLACEMENT (Section 5 Dashboard) -->
+
+                    <h5 class="font-semibold mt-4">Strategic Utility:</h5>
+                    <p class="ml-4">The dashboard provides stakeholders with a live, drill-down capability to filter data by Road Type (e.g., Rural Roads, Expressways), Time-of-Day, and Primary Cause. This capability ensures that enforcement and infrastructure investments are optimally targeted toward the most severe, high-risk conditions identified in the analysis.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Recommendations (BOLDING CONFIRMED) -->
+        <section>
+            <h2 class="section-header clickable-header flex justify-between items-center" onclick="toggleSection(this)">
+                <span>6. Recommendations</span>
+                <span class="toggle-icon">▼</span>
+            </h2>
+            <div class="section-content hidden">
+                <ol class="list-decimal ml-4 text-gray-700 space-y-2 text-base p-2">
+                    <li>Implement traffic calming measures at identified blackspots (Central/South Delhi) to achieve a <strong>15% YoY reduction</strong> in Severe Casualties in these zones.</li>
+                    <li>Increase awareness campaigns for two-wheeler riders.</li>
+                    <li>Improve street lighting in high-risk areas during evening hours.</li>
+                    <li>Enforce stricter speed limits on highways.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 7. Conclusion (BOLDING CONFIRMED) -->
+        <section>
+            <h2 class="section-header clickable-header flex justify-between items-center" onclick="toggleSection(this)">
+                <span>7. Conclusion</span>
+                <span class="toggle-icon">▼</span>
+            </h2>
+            <div class="section-content hidden">
+                <p class="text-gray-700 text-base p-2">
+                    The analysis highlights the importance of data-driven interventions in improving road safety. By focusing on hotspot areas and high-risk vehicle types, the next phase of the strategy must focus on mitigating the <strong>"shift in risk from fatality to long-term severe injury."</strong>
+                </p>
+            </div>
+        </section>
+
+        <footer class="text-center text-sm text-gray-500 border-t pt-4 mt-8">
+            <p>Data-driven insights for effective policy | October 2025</p>
+        </footer>
+    </div>
+</body>
+</html>
